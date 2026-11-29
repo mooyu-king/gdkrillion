@@ -109,7 +109,8 @@ if ('serviceWorker' in navigator) {
 
 const embedUrls = {
   gd: 'https://crowdict.com/embed/gd-krillion',
-  medical: 'https://crowdict.com/embed/medical-krillion'
+  medical: 'https://crowdict.com/embed/medical-krillion',
+  kegillion: 'https://kegillion.games/play/'
 };
 
 function setupGame(game, source) {
@@ -287,4 +288,19 @@ if (practice) {
     if (event.target.name === 'practice-mode') updatePractice(event.target.value);
   });
   window.addEventListener('pageshow', () => updatePractice(practice.querySelector('input:checked').value));
+}
+
+const kegillionPractice = document.querySelector('#kegillion-practice');
+if (kegillionPractice) {
+  const verdict = kegillionPractice.querySelector('#kegillion-example');
+  function showKegillionScore() {
+    const popular = kegillionPractice.querySelector('input:checked').value === 'popular';
+    const example = document.createElement('strong');
+    example.textContent = popular ? 'Bookshelf' : 'Microfilm reader';
+    verdict.replaceChildren(example, popular
+      ? ' leads in Popular because 92 is the higher rating.'
+      : ' leads in Rare because 15 is the lower rating.');
+  }
+  kegillionPractice.addEventListener('change', showKegillionScore);
+  window.addEventListener('pageshow', showKegillionScore);
 }

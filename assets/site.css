@@ -96,13 +96,14 @@ h3 { font-size: 1.22rem; }
 .game-heading h1 { font-size: clamp(1.85rem, 4.3vw, 3.1rem); font-weight: 900; letter-spacing: -.075em; }
 .game-heading h1 span { color: var(--mint); text-shadow: 0 2px 22px #62ffba44; }
 .game-heading p { margin: 3px 0 0; font-size: .91rem; }
+.game-heading p a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
 .tools { display: grid; grid-auto-flow: column; grid-auto-columns: 44px; gap: 6px; justify-content: end; }
 .tool { display: grid; width: 44px; height: 44px; place-items: center; background: #182239; border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 0; }
 .tool:not(:disabled):hover { background: #2b3857; color: var(--mint); }
 .stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; border: 1px solid #526187; border-radius: 14px; background: #090d1a; box-shadow: 0 22px 55px #04061280; }
 .cover, .cover-art, #embed-slot, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover { z-index: 1; display: grid; place-items: center; }
-.cover-art { object-fit: cover; z-index: -2; }
+.cover-art { object-fit: contain; z-index: -2; }
 .cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #090c1eac 0%, #0e153b29 61%, #080c17a8 100%); z-index: -1; }
 .cover-center { display: grid; justify-items: center; gap: 10px; padding: 12px; text-align: center; }
 .cover-label { display: flex; gap: 6px; align-items: center; padding: 3px 9px; border: 1px solid #ffffff3e; border-radius: 50px; background: #141b33dc; font-size: .8rem; font-weight: 700; }
@@ -132,7 +133,7 @@ body.game-expanded { overflow: hidden; }
 .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); min-width: 0; overflow: hidden; }
 .game-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .game-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
-.game-card img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; }
+.game-card img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: contain; background: var(--panel-deep); }
 .game-card-copy { display: grid; grid-template-rows: auto 1fr auto; align-self: stretch; gap: 8px; padding: clamp(10px, 1.5vw, 17px); }
 .game-card-copy p { margin: 0; font-size: .9rem; }
 .game-card-copy .button { width: 100%; }
@@ -144,10 +145,18 @@ body.game-expanded { overflow: hidden; }
 .drill-answers { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
 .medical-feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; margin-bottom: 14px; }
 .medical-art { padding: clamp(10px, 1.8vw, 22px); padding-bottom: 0; }
-.medical-art img { aspect-ratio: 16 / 9; border-radius: 9px; }
 .medical-art figcaption { padding: 8px 0; }
 .medical-copy { padding: clamp(14px, 2.2vw, 24px); }
 .medical-article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.campus-guide { display: grid; gap: 14px; }
+.campus-guide .section-heading { margin-bottom: 0; }
+.campus-guide h3 { margin-bottom: 10px; }
+.campus-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.campus-portrait { align-self: start; padding: 14px; }
+.campus-portrait figcaption { padding-inline: 0; }
+.campus-example-scores { display: grid; gap: 5px; padding: 0; margin: 0 0 10px; list-style: none; }
+.campus-example-scores li { display: flex; justify-content: space-between; gap: 8px; text-align: justify; text-align-last: start; }
+.campus-return { margin: 0; }
 .step-grid, .mode-grid, .guide-grid { display: grid; gap: 14px; }
 .step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mode-grid, .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -158,7 +167,9 @@ body.game-expanded { overflow: hidden; }
 .mode-content > p { grid-column: 1 / -1; }
 .crowd .mode-content > svg { color: var(--violet); }
 .art { margin: 0; min-width: 0; }
-.art img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--panel-deep); }
+.art img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: var(--panel-deep); }
+.medical-art img { aspect-ratio: 16 / 9; border-radius: 9px; }
+.campus-portrait img { aspect-ratio: 4 / 3; max-height: 360px; padding: clamp(8px, 2vw, 16px); border-radius: 9px; }
 .mode .art img { aspect-ratio: 2 / 1; }
 figcaption { color: var(--muted); font-size: .82rem; padding: 8px clamp(14px, 2.2vw, 24px); }
 .practice { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: clamp(14px, 2.2vw, 24px); margin-top: 14px; background: var(--panel-deep); }
@@ -243,7 +254,7 @@ dialog .button { width: 100%; margin-bottom: 8px; }
   .footer-inner { grid-template-columns: 1fr; row-gap: 12px; }
   .updates-inner { grid-template-columns: minmax(0, 1fr) auto; }
   .updates-label { display: none; }
-  .medical-drill, .medical-article-grid { grid-template-columns: 1fr; }
+  .medical-drill, .medical-article-grid, .campus-guide-grid { grid-template-columns: 1fr; }
   .medical-jumps .button { padding: 6px; font-size: .8rem; }
   .medical-jumps .button svg { width: 16px; height: 16px; }
   .game-card { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
