@@ -1,0 +1,122 @@
+.xmasillion {
+  --xmas-ink: #f8fbf3;
+  --xmas-surface: #1d392f;
+  --xmas-accent: #ffe0a4;
+  --xmas-edge: #a8c7b36b;
+  min-width: 0;
+  max-width: 100%;
+}
+.xmas-atlas { --xmas-surface: #17354a; --xmas-accent: #d7eeff; }
+.xmas-commons { --xmas-surface: #55263a; --xmas-accent: #ffe2a0; }
+.xmas-cabins { --xmas-surface: #443257; --xmas-accent: #ffedc8; }
+.xmas-arcade { --xmas-surface: #282250; --xmas-accent: #a6f6e6; }
+.xmas-heading { margin-block: .5rem; }
+.xmas-heading h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.045em; }
+.xmas-heading p { margin-block: .3rem .6rem; }
+.xmasillion .kr-player-frame { aspect-ratio: 16 / 9; width: 100%; min-height: 0; }
+.xmasillion .kr-player-cover { align-items: end; padding-block-end: clamp(12px, 6%, 48px); }
+.xmasillion .kr-player-cover button { min-height: 44px; }
+.xmasillion .kr-player-tools:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.xmasillion .kr-player-tools button { min-width: 0; min-height: 44px; justify-content: center; }
+.xmasillion .kr-player-frame:fullscreen { min-height: 100%; }
+.xmas-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 420px;
+  gap: .5rem;
+  margin-block: .8rem 1.5rem;
+}
+.xmas-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--xmas-edge);
+  border-radius: 10px;
+  background: var(--xmas-surface);
+  color: var(--xmas-ink);
+  font: 650 .875rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.xmas-actions a:active { transform: scale(.98); }
+.xmas-actions .xmas-official { background: var(--xmas-accent); color: #221c1a; }
+.xmas-actions a { text-align: center; }
+.xmas-back { grid-template-columns: minmax(0, 1fr); max-width: 200px; }
+.xmas-actions img, .xmasillion svg { flex-shrink: 0; }
+.xmasillion :is(a, button, summary, input):focus-visible { outline: 2px solid #418af6; outline-offset: 2px; }
+.xmas-guide { display: grid; gap: clamp(14px, 3vw, 28px); }
+.xmas-guide :is(p, li), .xmas-faq p {
+  max-width: none;
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.xmas-guide h2, .xmas-faq h2 { font-size: clamp(1.15rem, 3vw, 1.65rem); margin-block: 0 .55rem; line-height: 1.2; }
+.xmas-pair { display: grid; align-items: center; gap: clamp(12px, 3vw, 28px); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.xmas-pair.xmas-image-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.xmas-shot { margin: 0; min-width: 0; }
+.xmas-shot img { display:block; width:100%; aspect-ratio:16 / 9; height:auto; object-fit:cover; border-radius: 12px; }
+.xmas-shot figcaption { opacity: .88; line-height: 1.4; font-size: .84rem; margin-block-start: .4rem; }
+.xmas-notebook .xmas-guide > .xmas-shot, .xmas-arcade .xmas-guide > .xmas-shot { max-width: min(100%, 800px); margin-inline: auto; }
+.xmas-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.xmas-topics section { border: 1px solid var(--xmas-edge); border-radius: 12px; padding: 14px; }
+.xmas-agenda { display: grid; gap: 16px; border-inline-start: 2px solid var(--xmas-edge); padding-inline-start: 14px; }
+.xmas-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.xmas-scenes > div { display: flex; flex-direction: column; }
+.xmas-scenes figure { margin-bottom: auto; }
+.xmas-exercise { border-radius: 16px; padding: clamp(12px, 3vw, 24px); background: var(--xmas-surface); color: var(--xmas-ink); min-width: 0; }
+.xmas-exercise :is(h2,legend,figcaption) { color: var(--xmas-accent); }
+.xmasillion fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.xmasillion legend { margin-bottom: 8px; font-weight: 650; }
+.xmas-explorer fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.xmas-explorer input { position: absolute; opacity: 0; }
+.xmas-explorer label, .xmas-checklist label {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  border: 1px solid var(--xmas-edge); border-radius: 8px; min-height: 44px; padding: 5px 8px;
+}
+.xmas-explorer label { justify-content: center; text-align: center; font-size: .86rem; }
+.xmas-explorer input:checked + label { background: var(--xmas-accent); color: #142b37; }
+.xmas-explorer input:focus-visible + label { outline: 2px solid #87bbff; outline-offset: 2px; }
+.xmas-explore-results { grid-column: 1 / -1; }
+.xmas-explore-results p, .xmas-ready { display: none; }
+#xmas-food:checked ~ .xmas-explore-results .xmas-food,
+#xmas-custom:checked ~ .xmas-explore-results .xmas-custom,
+#xmas-story:checked ~ .xmas-explore-results .xmas-story,
+.xmas-checklist:not(:has(input:not(:checked))) .xmas-ready { display: block; }
+.xmas-checklist label + label { margin-block-start: 6px; }
+.xmas-checklist input { accent-color: #ffce7b; width: 18px; height: 18px; flex: none; }
+.xmas-ready { color: var(--xmas-accent); margin-block: 10px 0; }
+.xmas-meter input { width: 100%; min-height: 44px; accent-color: #a6f6e6; }
+.xmas-meter output { display: block; color: var(--xmas-accent); font-weight: 750; }
+.xmas-faq { margin-block-start: 2rem; }
+.xmasillion details { margin-block: 5px; padding: 0 10px; border: 1px solid var(--xmas-edge); border-radius: 8px; }
+.xmasillion details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 44px;
+  list-style: none;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.xmasillion details summary::-webkit-details-marker, .xmasillion details summary::before, .xmasillion details summary::after { display: none; }
+.xmasillion details summary span { flex: 1; min-width: 0; }
+.xmasillion details[open] summary svg { transform: rotate(180deg); }
+.xmasillion details p { margin-block: 4px 12px; }
+@media (max-width: 640px) {
+  .xmas-pair, .xmas-pair.xmas-image-first, .xmas-topics, .xmas-scenes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .xmasillion krillion-player, [data-game="xmasillion"]:not(.is-expanded) .stage {
+    display: block;
+    width: min(100%, max(300px, calc((100svh - 190px) * 16 / 9)));
+    margin-inline: auto;
+  }
+  .xmas-heading h1 { font-size: 2rem; }
+  .xmas-heading p { margin-block: .25rem; }
+}

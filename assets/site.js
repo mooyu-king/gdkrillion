@@ -108,6 +108,7 @@ if ('serviceWorker' in navigator) {
 }
 
 const embedUrls = {
+  xmasillion: 'https://xmasillion.com/play/?embed=1&partner=1',
   gd: 'https://crowdict.com/embed/gd-krillion',
   medical: 'https://crowdict.com/embed/medical-krillion',
   kegillion: 'https://kegillion.games/play/'
@@ -149,7 +150,7 @@ function setupGame(game, source) {
       clearTimeout(loadTimer);
       setFeedback(message, true);
     };
-    frame.addEventListener('load', () => update('Blank game panel? Try reloading the game.'), { once: true });
+    frame.addEventListener('load', () => update(game.dataset.game === 'xmasillion' ? 'Scroll inside the game for the answer controls, or use Full screen.' : 'Blank game panel? Try reloading the game.'), { once: true });
     frame.addEventListener('error', () => update('The game could not load. Check your connection and retry.'), { once: true });
     frame.src = source;
     setFeedback('Opening the game…', false);
@@ -212,6 +213,17 @@ function setupGame(game, source) {
 
 const game = document.querySelector('#play');
 if (game) setupGame(game, embedUrls[game.dataset.game]);
+
+const stop = document.querySelector('#xmas-stop');
+if (stop) {
+  const weights = stop.dataset.weights.split(',').map(Number);
+  stop.addEventListener('input', () => {
+    const index = stop.valueAsNumber;
+    const weight = weights[index - 1];
+    document.querySelector('#xmas-stop-value').textContent = index;
+    document.querySelector('#xmas-points').value = '100 × ' + weight + ' = ' + 100 * weight + ' points';
+  });
+}
 
 const menu = document.querySelector('#play-more');
 document.addEventListener('click', (event) => {
