@@ -1,4 +1,4 @@
-const CACHE = 'gdkrillion-192f7bcc1b745f50';
+const CACHE = 'gdkrillion-f09fc2a2519d9212';
 const ASSETS = new Set(["/assets/site.css?v=f1beadb5c40c","/assets/site.js?v=b101cfd3a1f1","/images/gd-krillion-app-192.png","/images/gd-krillion-app-512.png","/images/gd-krillion-cover.webp","/images/gd-krillion-crowd.webp","/images/gd-krillion-favicon.png","/images/gd-krillion-logo.webp","/images/gd-krillion-rare.webp","/images/gd-krillion-topics.webp","/images/gdkrillion-kegillion-avatar-morgan.webp","/images/gdkrillion-kegillion-campus-cover.webp","/images/gdkrillion-kegillion-feedback-mia.webp","/images/gdkrillion-kegillion-host-mia.webp","/images/medical-krillion-cover.webp","/images/medical-krillion-scoring.webp","/images/medical-krillion-timing.webp","/images/medical-krillion-vocabulary.webp","/site.webmanifest"]);
 const PAGES = new Set(["/","/guides/rare-vs-crowd/","/guides/daily-strategy/","/about/","/privacy-policy/","/contact/","/terms/","/medical-krillion/","/kegillion-game/","/xmasillion/"]);
 

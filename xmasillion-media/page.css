@@ -120,3 +120,5 @@
   .xmas-heading h1 { font-size: 2rem; }
   .xmas-heading p { margin-block: .25rem; }
 }
+
+.xmas-shot figcaption, .xmas-heading p { text-align: justify; text-align-last: start; }
