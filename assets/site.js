@@ -109,6 +109,7 @@ if ('serviceWorker' in navigator) {
 
 const embedUrls = {
   xmasillion: 'https://xmasillion.com/play/?embed=1&partner=1',
+  fortillion: 'https://crowdict.com/embed/fortnite-krillion',
   gd: 'https://crowdict.com/embed/gd-krillion',
   medical: 'https://crowdict.com/embed/medical-krillion',
   kegillion: 'https://kegillion.games/play/'

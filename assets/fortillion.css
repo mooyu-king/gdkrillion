@@ -1,0 +1,80 @@
+.fortillion-page {
+  --fortillion-panel: #172035;
+  --fortillion-border: #314564;
+  --fortillion-ink: #ecf5ff;
+  --fortillion-accent: #a6eddf;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+  min-width: 0;
+}
+.fortillion-page h1, .fortillion-page h2, .fortillion-page h3 { letter-spacing: -.025em; }
+.fortillion-page h2, .fortillion-page h3 { margin: 0 0 .6em; }
+.fortillion-page p, .fortillion-page li, .fortillion-page figcaption { text-align: justify; text-align-last: start; overflow-wrap: anywhere; }
+.fortillion-page p { margin: 0 0 .85em; }
+.fortillion-page p:last-child { margin-bottom: 0; }
+.fortillion-page .fortillion-intro { font-size: 1.08rem; }
+.fortillion-page .fortillion-intro a, .fortillion-page .game-heading p a { text-decoration: underline; text-underline-offset: .18em; }
+.fortillion-page [id] { scroll-margin-top: 84px; }
+.fortillion-guide, .fortillion-practice, .fortillion-faq {
+  border: 1px solid var(--fortillion-border);
+  border-radius: 18px;
+  color: var(--fortillion-ink);
+  background: var(--fortillion-panel);
+  padding: clamp(16px, 3vw, 28px);
+  min-width: 0;
+}
+.fortillion-guide section { margin: 0 0 1.25rem; }
+.fortillion-guide section:last-child { margin-bottom: 0; }
+.fortillion-figure { margin: 0; min-width: 0; }
+.fortillion-figure img { display: block; width: 100%; height: auto; border-radius: 15px; }
+.fortillion-figure figcaption { margin: .55rem 0 1rem; font-size: .92rem; }
+.fortillion-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 10px;
+}
+.fortillion-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--fortillion-border);
+  border-radius: 12px;
+  color: var(--fortillion-ink);
+  background: var(--fortillion-panel);
+  text-align: center;
+  text-decoration: none;
+}
+.fortillion-link:active { transform: scale(.985); }
+.fortillion-page :is(a, button, summary, input):focus-visible { outline: 2px solid var(--fortillion-accent); outline-offset: 3px; }
+.fortillion-page svg { flex-shrink: 0; }
+.fortillion-page details { border-top: 1px solid var(--fortillion-border); min-width: 0; }
+.fortillion-page details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-height: 44px;
+  padding: 9px 4px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+.fortillion-page details > summary::-webkit-details-marker { display: none; }
+.fortillion-page details[open] > summary svg { transform: rotate(180deg); }
+.fortillion-page details > p { padding: 0 4px 12px; }
+.fortillion-page .kr-player-frame { aspect-ratio: 16 / 9; }
+.fortillion-page .kr-player-cover button, .fortillion-page .kr-player-tools button { min-height: 44px; }
+.fortillion-arcade, .fortillion-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.fortillion-gd .fortillion-guide section { border: 1px solid var(--fortillion-border); border-radius: 14px; margin: 0; padding: 15px; }
+.fortillion-gd .fortillion-figure { color: var(--fortillion-ink); }
+@media (max-width: 680px) {
+  .fortillion-route, .fortillion-agenda, .fortillion-club, .fortillion-arcade, .fortillion-chapters { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fortillion-link { transition: transform .12s ease, border-color .15s ease; }
+  .fortillion-link:hover { border-color: var(--fortillion-accent); }
+}
